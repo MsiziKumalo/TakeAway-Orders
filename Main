@@ -1,0 +1,35 @@
+# Takeaway Orders - SUPER SIMPLE
+# A shop sells food. Customer orders. We calculate total.
+
+class Food:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+class Order:
+    def __init__(self):
+        self.items = []
+
+    def add_food(self, food):
+        self.items.append(food)
+        print(f"Added: {food.name} - R{food.price}")
+
+    def total(self):
+        total_price = 0
+        for food in self.items:
+            total_price = total_price + food.price
+        return total_price
+
+# Our menu
+chicken_curry = Food("Chicken Curry", 80)
+dumpling = Food("Dumpling", 20)
+kota = Food("Kota", 45)
+
+# Customer orders
+my_order = Order()
+my_order.add_food(chicken_curry)
+my_order.add_food(dumpling)
+my_order.add_food(dumpling)
+
+print(f"Total to pay: R{my_order.total()}")
+print("Thank you! Come again.")
